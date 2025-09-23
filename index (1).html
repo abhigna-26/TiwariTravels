@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    TIWARI TRAVELS - Responsive Full-page HTML (Tailwind CDN)
+    - Place tiwari.logo.png, logo.jpg and hero/section images in same folder
+    - Replace form action with your Formspree/EmailJS endpoint for real submissions
+    - This file includes responsive fixes across all sections and mobile-friendly utilities
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tiwari Travels — Garhwa | Bus Rentals & Bookings</title>
+  <meta name="description" content="Tiwari Travels — Bus rentals, corporate travel, wedding & pilgrimage transport from Garhwa (Jharkhand). Daily services to Daltonganj & Madgarhi. Book online or message us on WhatsApp." />
+  <meta name="author" content="Ujjwal Tiwari - Tiwari Travels" />
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS animation lib -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #c0392b; /* bus red-like */
+      --accent: #0b5563;
+      --muted: #f6f7f9;
+      --text: #1f2937;
+    }
+
+    /* Minor non-Tailwind utilities */
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35));
+    }
+    .hero-card {
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .talent-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 70;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: linear-gradient(135deg,#ff6a4d,#ff3e6b);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      border: 4px solid rgba(255,255,255,0.12);
+      transition: transform .18s ease;
+    }
+    .talent-float img{ width:40px; height:40px; object-fit:cover; }
+    .talent-float:hover{ transform: translateY(-6px) scale(1.03); }
+
+    .underline-anim { position: relative; }
+    .underline-anim::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 2px; background: var(--primary);
+      transition: width .25s ease;
+    }
+    .underline-anim:hover::after { width: 100%; }
+
+    .cta-pulse {
+      animation: pulse-cta 3s infinite;
+    }
+    @keyframes pulse-cta {
+      0% { box-shadow: 0 0 0 0 rgba(192,57,43,0.25); }
+      70% { box-shadow: 0 0 0 12px rgba(192,57,43,0); }
+      100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); }
+    }
+    /* small screen nav hide animation */
+    #mobileMenu { transition: max-height .28s ease, opacity .28s ease; overflow: hidden; }
+
+    /* helpful accessibility utility */
+    .sr-only-focusable:focus {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      overflow: visible !important;
+      clip: auto !important;
+    }
+
+    /* prevent huge images from overflowing on small screens */
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased leading-relaxed">
+
+  <!-- BIG FLOATING TALENTRONAUT ICON -->
+  <a href="https://www.talentronaut.in/" target="_blank" rel="noopener noreferrer" class="talent-float" aria-label="Talentronaut - Designed by">
+    <img src="logo.jpg" alt="Talentronaut">
+  </a>
+
+  <!-- NAVBAR -->
+  <header class="bg-white/80 backdrop-blur sticky top-0 z-50 shadow">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#" class="flex items-center gap-3">
+          <img src="tiwari.logo.png" alt="Tiwari Travels logo" class="h-10 w-10 sm:h-14 sm:w-14 object-cover rounded-md shadow-sm" />
+          <div>
+            <div class="text-base sm:text-lg font-bold" style="font-family: 'Playfair Display', serif;">Tiwari Travels</div>
+            <div class="text-[10px] sm:text-xs text-gray-500">Garhwa · Bus Rentals & Bookings</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-semibold">
+          <a href="#services" class="underline-anim">Services</a>
+          <a href="#fleet" class="underline-anim">Fleet</a>
+          <a href="#routes" class="underline-anim">Routes</a>
+          <a href="#booking" class="underline-anim">Book Now</a>
+          <a href="#about" class="underline-anim">About</a>
+          <a href="#contact" class="underline-anim">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="tel:+919870114313" class="hidden md:inline-block px-3 py-2 sm:px-4 sm:py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-full text-xs sm:text-sm font-semibold">Call / WhatsApp</a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileBtn" aria-expanded="false" class="md:hidden p-2 rounded-md" aria-label="Toggle menu">
+            <svg id="iconOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+            <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-700 hidden" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10 15.707 14.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293A1 1 0 014.293 18.707L8.586 14.414 4.293 10.121a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 px-4">
+      <div class="py-3 space-y-1">
+        <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">Services</a>
+        <a href="#fleet" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">Fleet</a>
+        <a href="#routes" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">Routes</a>
+        <a href="#booking" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">Book Now</a>
+        <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">About</a>
+        <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (Home) -->
+  <section id="home" class="relative min-h-[60vh] sm:min-h-[70vh] lg:min-h-[85vh]">
+    <div class="absolute inset-0">
+      <img src="bushighway.jpg" alt="Buses on road" class="w-full h-full object-cover brightness-75" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[rgba(192,57,43,0.55)] to-[rgba(11,85,99,0.45)] mix-blend-multiply"></div>
+    </div>
+
+    <div class="relative z-20 max-w-6xl mx-auto px-6 py-12 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div data-aos="fade-right" class="text-white space-y-6">
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">Tiwari Travels — Reliable Bus Services from Garhwa</h1>
+          <p class="text-base sm:text-lg md:text-xl text-white/90 max-w-xl">Daily routes to <strong>Daltonganj</strong> and <strong>Madgarhi</strong>. Corporate travel, weddings, pilgrimages, school trips and group charters. 3 Eicher buses (1 pushback; all non-AC).</p>
+
+          <div class="flex flex-wrap gap-3 sm:gap-4 mt-3">
+            <a href="#booking" class="inline-flex items-center gap-3 px-5 py-2 sm:px-6 sm:py-3 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-semibold shadow-md focus:outline-none cta-pulse text-sm sm:text-base">
+              Book a Bus
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l2-2 4 4" /></svg>
+            </a>
+            <a href="#fleet" class="inline-flex items-center gap-3 px-5 py-2 sm:px-6 sm:py-3 rounded-full border border-white/30 text-white hover:bg-white/10 font-semibold text-sm sm:text-base">Our Fleet</a>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M3 10h1l1.6 6.8A2 2 0 007.6 19h8.8a2 2 0 001.99-2.2L19 10h1" /></svg>
+              </div>
+              <div>
+                <div class="text-sm text-white/90 font-semibold">Daily Routes</div>
+                <div class="text-xs text-white/80">Garhwa ↔ Daltonganj • Garhwa ↔ Madgarhi</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 3h4l1 7H9z"/><path d="M3 13h18M5 21h14" /></svg>
+              </div>
+              <div>
+                <div class="text-sm text-white/90 font-semibold">Group Bookings</div>
+                <div class="text-xs text-white/80">Weddings, corporate shuttles, pilgrimages</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- hero card with logo and quick facts -->
+        <div data-aos="fade-left" class="hero-card p-4 sm:p-6 md:p-8 text-white">
+          <div class="flex items-start gap-4">
+            <img src="tiwari.logo.png" alt="Tiwari Travels logo" class="h-16 w-16 sm:h-20 sm:w-20 object-cover rounded-md shadow-lg" />
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold">Tiwari Travels</h3>
+              <p class="text-sm text-white/80">Safe, punctual and affordable transport from Garhwa.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white/6 p-3 sm:p-4 rounded-lg">
+              <p class="text-xs text-white/80">Fleet Size</p>
+              <p class="text-lg font-semibold">3 Eicher buses</p>
+            </div>
+            <div class="bg-white/6 p-3 sm:p-4 rounded-lg">
+              <p class="text-xs text-white/80">Bus Type</p>
+              <p class="text-lg font-semibold">Non-AC • 1 Pushback</p>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <a href="#booking" class="inline-block px-4 py-2 sm:px-5 sm:py-3 rounded-full bg-white text-amber-600 font-semibold hover:bg-white/90">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- decorative SVG bottom -->
+    <div class="absolute inset-x-0 bottom-0 -mb-1 pointer-events-none">
+      <svg viewBox="0 0 1440 120" class="w-full h-20"><path fill="#ffffff" d="M0 50 C 360 120 1080 0 1440 50 L1440 120 L0 120 Z"></path></svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-12 sm:py-16 bg-gray-100">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h2 data-aos="fade-up" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-amber-600">About Tiwari Travels</h2>
+      <p data-aos="fade-up" data-aos-delay="80" class="mt-4 text-gray-700 leading-relaxed max-w-3xl mx-auto">
+        Tiwari Travels is a small, trusted travel company based in <strong>Garhwa, Jharkhand</strong>. Owned and operated by Ujjwal Tiwari,
+        we run daily public passenger routes and provide charter services. Our fleet consists of <strong>3 Eicher buses</strong> — one pushback
+        and two non-pushback vehicles (all non-AC). We run daily routes between <strong>Garhwa & Daltonganj</strong> and <strong>Garhwa & Madgarhi</strong>,
+        and also provide transportation for corporate events, weddings, pilgrimages, school picnics, and custom charters.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-aos="fade-right" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="font-semibold">Our Mission</h3>
+          <p class="text-sm text-gray-600 mt-2">To provide safe, punctual and affordable transport services that make travel convenient for daily commuters and groups alike.</p>
+        </div>
+
+        <div data-aos="fade-left" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="font-semibold">Why Choose Us</h3>
+          <ul class="mt-2 text-sm text-gray-700 space-y-2">
+            <li>• Local expertise on routes and schedules</li>
+            <li>• Well-maintained fleet & experienced drivers</li>
+            <li>• Competitive pricing for charters & events</li>
+            <li>• Quick WhatsApp & phone support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <h2 data-aos="fade-up" class="text-2xl sm:text-3xl font-extrabold">Services</h2>
+        <p data-aos="fade-up" data-aos-delay="80" class="text-gray-600 mt-3 max-w-2xl mx-auto">Comprehensive travel solutions — from daily commuting to custom charters for events.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div data-aos="fade-up" class="bg-white rounded-xl p-4 sm:p-6 shadow">
+          <img src="passenger.jpeg" alt="passenger bus" class="w-full h-40 sm:h-36 object-cover rounded-md mb-4">
+          <h3 class="font-semibold">Daily Passenger Routes</h3>
+          <p class="text-sm text-gray-600 mt-2">Regular trips from Garhwa to Daltonganj and Garhwa to Madgarhi for daily commuters and travellers.</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="80" class="bg-white rounded-xl p-4 sm:p-6 shadow">
+          <img src="corptravel.jpg" alt="corporate travel" class="w-full h-40 sm:h-36 object-cover rounded-md mb-4">
+          <h3 class="font-semibold">Corporate Travel</h3>
+          <p class="text-sm text-gray-600 mt-2">Shuttle services for offices and businesses with flexible scheduling and billing options.</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="160" class="bg-white rounded-xl p-4 sm:p-6 shadow">
+          <img src="weddingtravel.jpg" alt="wedding buses" class="w-full h-40 sm:h-36 object-cover rounded-md mb-4">
+          <h3 class="font-semibold">Weddings & Events</h3>
+          <p class="text-sm text-gray-600 mt-2">Group transport tailored for wedding parties and special events — punctual and reliable.</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="240" class="bg-white rounded-xl p-4 sm:p-6 shadow">
+          <img src="school.jpeg" alt="school trip bus" class="w-full h-40 sm:h-36 object-cover rounded-md mb-4">
+          <h3 class="font-semibold">School Trips & Pilgrimages</h3>
+          <p class="text-sm text-gray-600 mt-2">Safe chaperoned trips for students and planned pilgrimages for groups of any size.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section id="fleet" class="py-12 sm:py-16 bg-slate-50 border-t">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Our Fleet</h2>
+        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">We operate 3 Eicher buses — 1 pushback and 2 non-pushback. All are non-AC and maintained to ensure safety.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div data-aos="zoom-in" class="bg-white rounded-2xl p-4 sm:p-5 shadow">
+          <img src="pushback.webp" alt="Eicher bus" class="w-full h-44 sm:h-48 object-cover rounded-lg">
+          <div class="mt-4">
+            <h3 class="text-xl font-semibold">Eicher (Pushback)</h3>
+            <p class="text-sm text-gray-600 mt-1">Pushback entrance for easier loading — non-AC. Capacity ~45 passengers.</p>
+            <div class="mt-4">
+              <a href="#booking" class="inline-block px-4 py-2 rounded-lg bg-amber-500 text-white font-semibold">Book this bus</a>
+            </div>
+          </div>
+        </div>
+
+        <div data-aos="zoom-in" data-aos-delay="80" class="bg-white rounded-2xl p-4 sm:p-5 shadow">
+          <img src="eicherac.jpeg" alt="Eicher bus 2" class="w-full h-44 sm:h-48 object-cover rounded-lg">
+          <div class="mt-4">
+            <h3 class="text-xl font-semibold">Eicher (Non-Pushback)</h3>
+            <p class="text-sm text-gray-600 mt-1">Daily commuter service — comfortable seating, standard luggage storage.</p>
+            <div class="mt-4">
+              <a href="#booking" class="inline-block px-4 py-2 rounded-lg bg-amber-500 text-white font-semibold">Book this bus</a>
+            </div>
+          </div>
+        </div>
+
+        <div data-aos="zoom-in" data-aos-delay="160" class="bg-white rounded-2xl p-4 sm:p-5 shadow">
+          <img src="eichernonac1.jpeg" alt="Eicher bus 3" class="w-full h-44 sm:h-48 object-cover rounded-lg">
+          <div class="mt-4">
+            <h3 class="text-xl font-semibold">Eicher (Non-Pushback)</h3>
+            <p class="text-sm text-gray-600 mt-1">Well-maintained for safety and punctuality — ideal for medium-sized group charters.</p>
+            <div class="mt-4">
+              <a href="#booking" class="inline-block px-4 py-2 rounded-lg bg-amber-500 text-white font-semibold">Book this bus</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTES -->
+  <section id="routes" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Routes & Schedule</h2>
+        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">Our regular and charter routes — call or message to confirm seat availability and timing.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div data-aos="fade-up" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="text-xl font-semibold">Daily Routes</h3>
+          <ul class="mt-4 space-y-3">
+            <li class="p-3 rounded-md border border-gray-100 flex items-center justify-between">
+              <div>
+                <div class="font-semibold">Garhwa → Daltonganj</div>
+                <div class="text-xs text-gray-500">Departure: 06:30 AM • Return: 05:00 PM</div>
+              </div>
+              <div class="text-sm font-semibold text-amber-500">Daily</div>
+            </li>
+
+            <li class="p-3 rounded-md border border-gray-100 flex items-center justify-between">
+              <div>
+                <div class="font-semibold">Garhwa → Madgarhi</div>
+                <div class="text-xs text-gray-500">Departure: 07:15 AM • Return: 06:00 PM</div>
+              </div>
+              <div class="text-sm font-semibold text-amber-500">Daily</div>
+            </li>
+
+            <li class="p-3 rounded-md border border-gray-100 flex items-center justify-between">
+              <div>
+                <div class="font-semibold">Charter Services</div>
+                <div class="text-xs text-gray-500">Custom timings for events, weddings, pilgrimages and corporate trips.</div>
+              </div>
+              <div class="text-sm font-semibold text-emerald-500">On Request</div>
+            </li>
+          </ul>
+
+          <div class="mt-6">
+            <a href="#booking" class="px-5 py-3 bg-amber-500 text-white rounded-full font-semibold">Reserve Seats</a>
+          </div>
+        </div>
+
+        <div data-aos="fade-left" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="text-xl font-semibold mb-4">Visual Route Map (Illustration)</h3>
+          <div class="w-full h-64 sm:h-72 bg-slate-50 rounded-lg border p-4 overflow-hidden">
+            <svg viewBox="0 0 600 300" class="w-full h-full">
+              <rect x="0" y="0" width="600" height="300" rx="12" fill="#f8fafc"></rect>
+              <circle cx="80" cy="240" r="9" fill="#ff7a59" />
+              <text x="100" y="245" font-size="13" fill="#334155">Garhwa</text>
+              <circle cx="300" cy="140" r="9" fill="#0b5563" />
+              <text x="320" y="145" font-size="13" fill="#334155">Daltonganj</text>
+              <circle cx="480" cy="60" r="9" fill="#ff7a59" />
+              <text x="500" y="65" font-size="13" fill="#334155">Madgarhi</text>
+
+              <path d="M88 238 C 170 190 240 170 298 140" stroke="#0b5563" stroke-width="3" fill="none" stroke-dasharray="6 6"></path>
+              <path d="M308 138 C 360 110 440 80 468 70" stroke="#ff7a59" stroke-width="3" fill="none" stroke-dasharray="6 6"></path>
+            </svg>
+          </div>
+
+          <p class="text-sm text-gray-500 mt-3">Map is illustrative. Contact us for exact pickup points and schedules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking" class="py-12 sm:py-16 bg-white border-t">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Request a Quote / Book a Bus</h2>
+        <p class="text-gray-600 mt-2">Fill out the form or message us on WhatsApp for quick replies.</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-4 sm:p-6 shadow">
+        <!-- Replace action with Formspree / your backend endpoint -->
+        <form id="bookingForm" action="#" method="POST" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Full Name</span>
+              <input type="text" name="name" required class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-amber-300" placeholder="Ujjwal Tiwari">
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Email</span>
+              <input type="email" name="email" required class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-amber-300" placeholder="tiwariujjwal107@gmail.com">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Phone / WhatsApp</span>
+              <input type="tel" name="phone" required class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-amber-300" placeholder="+91 98701 14313">
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Service Type</span>
+              <select name="service" class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-amber-300">
+                <option>Passenger Route (Single seat)</option>
+                <option>Corporate / Shuttle</option>
+                <option>Wedding / Event</option>
+                <option>Pilgrimage / Multi-day</option>
+                <option>School Trip</option>
+                <option>Charter / Full Bus Hire</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Trip Details / Message</span>
+            <textarea name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-amber-300" placeholder="Dates, pickup location, number of passengers, any special requests..."></textarea>
+          </label>
+
+          <div class="flex items-center gap-4 flex-wrap">
+            <button type="submit" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-full font-semibold shadow">Submit Request</button>
+            <a href="https://wa.me/919870114313?text=Hello%20Tiwari%20Travels%2C%20I%20want%20to%20book%20a%20bus..." target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-amber-500 text-amber-600 rounded-full font-semibold">Message on WhatsApp</a>
+
+            <p id="formStatus" class="text-sm text-gray-500 ml-auto"></p>
+          </div>
+        </form>
+
+        <!-- quick JS to simulate submission (replace with real backend) -->
+        <script>
+          (function(){
+            const form = document.getElementById('bookingForm');
+            const status = document.getElementById('formStatus');
+            form.addEventListener('submit', function(e){
+              e.preventDefault();
+              status.textContent = 'Sending...';
+              setTimeout(()=> {
+                status.textContent = 'Thanks! Your request has been sent. We will contact you on WhatsApp / phone shortly.';
+                form.reset();
+              }, 900);
+            });
+          })();
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-12 sm:py-16 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">What customers say</h2>
+        <p class="text-gray-600 mt-2">Real reviews from local customers who used Tiwari Travels.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <blockquote data-aos="fade-up" class="bg-white p-6 rounded-xl shadow">
+          <p class="text-gray-700">"Great service! Buses are maintained and drivers are helpful. Reliable daily route to Daltonganj."</p>
+          <footer class="mt-4 text-sm text-gray-500">— Ramesh K., Garhwa</footer>
+        </blockquote>
+
+        <blockquote data-aos="fade-up" data-aos-delay="80" class="bg-white p-6 rounded-xl shadow">
+          <p class="text-gray-700">"Hired a bus for a wedding — timely, professional and affordable."</p>
+          <footer class="mt-4 text-sm text-gray-500">— Sangeeta P., Garhwa</footer>
+        </blockquote>
+
+        <blockquote data-aos="fade-up" data-aos-delay="160" class="bg-white p-6 rounded-xl shadow">
+          <p class="text-gray-700">"Used for a school trip and everything went smoothly. Recommended."</p>
+          <footer class="mt-4 text-sm text-gray-500">— School Admin, Garhwa</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-aos="fade-right" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="font-semibold">Are the buses insured?</h3>
+          <p class="text-sm text-gray-600 mt-2">Yes, all vehicles have valid documentation and undergo regular maintenance checks.</p>
+        </div>
+
+        <div data-aos="fade-left" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="font-semibold">How to confirm a booking?</h3>
+          <p class="text-sm text-gray-600 mt-2">Fill the booking form or message us on WhatsApp at <strong>+91 98701 14313</strong>. For corporate bookings we provide invoices and confirmations.</p>
+        </div>
+
+        <div data-aos="fade-right" data-aos-delay="80" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="font-semibold">Do you provide AC buses?</h3>
+          <p class="text-sm text-gray-600 mt-2">Currently our fleet is non-AC. If you prefer AC buses, we can arrange partners — contact us for options.</p>
+        </div>
+
+        <div data-aos="fade-left" data-aos-delay="80" class="bg-white rounded-xl p-6 shadow">
+          <h3 class="font-semibold">Can you do multi-day pilgrimages?</h3>
+          <p class="text-sm text-gray-600 mt-2">Yes. We handle multi-day charters for pilgrimages and long-distance trips with experienced drivers and planned stops.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-12 sm:py-16 bg-white border-t">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div data-aos="fade-up" class="space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Get in touch</h2>
+          <p class="text-gray-600">For bookings, quotes, or questions — call, email, or WhatsApp.</p>
+
+          <div class="bg-slate-50 p-4 rounded-lg border">
+            <p class="text-sm text-gray-700"><strong>Owner:</strong> Ujjwal Tiwari</p>
+            <p class="text-sm text-gray-700"><strong>Email:</strong> <a href="mailto:tiwariujjwal107@gmail.com" class="text-amber-500">tiwariujjwal107@gmail.com</a></p>
+            <p class="text-sm text-gray-700"><strong>WhatsApp / Phone:</strong> <a href="tel:+919870114313" class="text-amber-500">+91 98701 14313</a></p>
+            <p class="text-sm text-gray-700 mt-2"><strong>Location:</strong> Garhwa, Jharkhand</p>
+          </div>
+
+          <div class="mt-4 flex gap-3">
+            <a href="https://wa.me/919870114313" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-full shadow">Message on WhatsApp</a>
+            <a href="tel:+919870114313" class="inline-flex items-center gap-2 px-4 py-2 border border-amber-500 text-amber-600 rounded-full">Call Now</a>
+          </div>
+        </div>
+
+        <div data-aos="fade-left" class="bg-white rounded-xl p-4 shadow">
+          <h3 class="font-semibold mb-3">Find us</h3>
+          <!-- Replace the src with your exact Google Maps iframe if you have an address -->
+          <div class="w-full h-64 sm:h-72 bg-slate-100 rounded-lg overflow-hidden">
+            <iframe class="w-full h-full border-0" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.123456789!2d83.1234567!3d24.1234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3990d123456789ab%3A0x1234567890abcdef!2sGarhwa!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+              title="Tiwari Travels - Garhwa map"></iframe>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">Map is approximate — please call before visiting to confirm availability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-8 sm:py-12 bg-amber-50">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold">Need a bus for an event?</h3>
+        <p class="text-gray-700 mt-1">Contact us and we'll provide a tailored quote for weddings, corporate events or pilgrimages.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#booking" class="px-6 py-3 rounded-full bg-amber-500 text-white font-semibold">Request a Quote</a>
+        <a href="mailto:tiwariujjwal107@gmail.com" class="px-4 py-3 rounded-full border border-amber-500 text-amber-600">Email Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-200">
+    <div class="max-w-6xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <img src="tiwari.logo.png" alt="Tiwari Travels logo" class="h-14 w-14 object-contain rounded-md" />
+          <p class="mt-3 text-sm text-gray-400 max-w-sm">Tiwari Travels — reliable bus rentals and passenger services from Garhwa. Contact us to book seats or hire a bus for your event.</p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#services" class="hover:text-white">Services</a></li>
+            <li><a href="#fleet" class="hover:text-white">Fleet</a></li>
+            <li><a href="#routes" class="hover:text-white">Routes</a></li>
+            <li><a href="#booking" class="hover:text-white">Book Now</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-3">Contact</h4>
+          <p class="text-sm text-gray-400">Email: <a href="mailto:tiwariujjwal107@gmail.com" class="text-amber-400">tiwariujjwal107@gmail.com</a></p>
+          <p class="text-sm text-gray-400">Phone: <a href="tel:+919870114313" class="text-amber-400">+91 98701 14313</a></p>
+          <p class="text-sm text-gray-400 mt-2">Location: Garhwa, Jharkhand</p>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-500">&copy; <span id="year"></span> Tiwari Travels. All rights reserved.</p>
+
+        <div class="text-sm text-gray-400 flex items-center gap-2">
+          <span>Designed by</span>
+          <a class="inline-flex items-center gap-2 text-amber-400 hover:underline" href="https://www.talentronaut.in/" target="_blank" rel="noopener noreferrer">
+            <img src="logo.jpg" alt="Talentronaut" class="h-6 w-6 rounded-full" />
+            Talentronauts Technologies
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // init AOS
+    AOS.init({ duration: 700, once: true, offset: 60 });
+
+    // mobile menu toggle with accessible handling
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+    if (mobileBtn) {
+      mobileBtn.addEventListener('click', function() {
+        const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', (!expanded).toString());
+        if (mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+        } else {
+          mobileMenu.style.maxHeight = '0px';
+          setTimeout(()=> mobileMenu.classList.add('hidden'), 280);
+        }
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    }
+    // hide mobile menu initially
+    if (mobileMenu) mobileMenu.classList.add('hidden');
+
+    // smooth scroll with offset
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        if (href.startsWith('#')) {
+          const el = document.querySelector(href);
+          if (el) {
+            e.preventDefault();
+            const offset = 76;
+            const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // improve image loading on slow networks
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('img').forEach(img => {
+        if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+      });
+    });
+
+    // small helper: collapse mobile menu when resizing to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768 && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+
+  <!-- NOTES
+    - To enable form submissions replace <form action="#"> with your Formspree endpoint or backend URL.
+      Example: <form action="https://formspree.io/f/your-id" method="POST">
+    - Replace placeholder images with your own photos for brand identity & faster load.
+    - You can change the hero background by replacing the bushighway.jpg image at the top.
+    - Keep tiwari.logo.png, logo.jpg and other images in same folder as this file.
+    - If you want a compressed production build, consider extracting Tailwind classes and generating a CSS file via a build step.
+  -->
+</body>
+</html>
